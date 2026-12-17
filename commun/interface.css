@@ -1,0 +1,432 @@
+/* Polices de la charte graphique — source commune FR/EN. */
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo+Narrow:wght@400;700&display=swap');
+
+/* Utiliser en priorité les polices déjà installées sur le poste, y compris hors connexion. */
+@font-face { font-family: 'PRO Archivo Black Local'; src: local('Archivo Black'), local('ArchivoBlack-Regular'); font-weight: 400; }
+@font-face { font-family: 'PRO Archivo Narrow Local'; src: local('Archivo Narrow Regular'), local('Archivo Narrow'), local('ArchivoNarrow-Regular'); font-weight: 400; }
+@font-face { font-family: 'PRO Archivo Narrow Local'; src: local('Archivo Narrow Bold'), local('ArchivoNarrow-Bold'); font-weight: 700; }
+
+:root {
+    --pro-font-title: "PRO Archivo Black Local", "Archivo Black", "Arial Black", Arial, sans-serif;
+    --pro-font-interface: "PRO Archivo Narrow Local", "Archivo Narrow", "Arial Narrow", Arial, sans-serif;
+    --pro-font-editorial: var(--pro-font-interface);
+}
+
+/* Référentiel commun : dimensions et alignements, sans modifier la mise en scène. */
+:root {
+    --pro-blue: #004269;
+    --pro-red: #b01a21;
+    --pro-header-height: 76px;
+    --pro-control-height: 44px;
+    --pro-radius: 4px;
+    --pro-control-font: 14px;
+    --pro-gutter: 4%;
+}
+
+/* Une même base pour les boutons et les liens d'action. */
+button, .cta, .donate {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: var(--pro-control-height);
+    max-width: 100%;
+    padding: 10px 20px;
+    border: 1px solid transparent;
+    border-radius: var(--pro-radius);
+    font-family: var(--pro-font-interface);
+    font-size: var(--pro-control-font);
+    font-weight: 600;
+    line-height: 1.3;
+    text-align: center;
+    vertical-align: middle;
+    text-decoration: none;
+}
+button:focus-visible, a:focus-visible, select:focus-visible {
+    outline: 2px solid var(--pro-red);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px var(--pro-blue);
+}
+[hidden] { display: none !important; }
+
+/* Le header conserve son positionnement d'origine sur chaque page. */
+header.site-header {
+    width: 100%;
+    min-height: var(--pro-header-height);
+    height: var(--pro-header-height);
+    padding: 0 var(--pro-gutter);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    z-index: 20;
+    background: #fff;
+    color: var(--pro-blue);
+    box-shadow: 0 2px 12px #003a5a18;
+}
+.site-header .logos {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.site-header .logos img {
+    display: block;
+    width: auto;
+    height: 44px;
+    max-width: 90px;
+    max-height: 44px;
+    object-fit: contain;
+}
+.site-header nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: clamp(8px, 1.1vw, 18px);
+    min-width: 0;
+    font: 600 var(--pro-control-font)/1.3 var(--pro-font-interface);
+}
+.site-header nav > a, .site-header nav > button, .site-header #langue-pro {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    height: var(--pro-control-height);
+    min-height: var(--pro-control-height);
+    margin: 0;
+    font: inherit;
+    white-space: nowrap;
+}
+.site-header nav > a:not(.cta) { padding: 0 3px; }
+.site-header nav > a:not(.cta):hover { color: var(--pro-red); }
+.site-header nav > .cta, .site-header #cartOpen {
+    padding: 0 16px;
+    border: 1px solid var(--pro-red);
+    background: var(--pro-red);
+    color: #fff;
+    border-radius: var(--pro-radius);
+}
+.site-header #cartOpen { min-width: 108px; }
+.site-header #langue-pro {
+    display: block;
+    width: 62px;
+    padding: 0 8px;
+    border: 1px solid var(--pro-blue);
+    border-radius: var(--pro-radius);
+    background: #fff;
+    color: var(--pro-blue);
+    cursor: pointer;
+}
+.site-header .menu-toggle {
+    display: none;
+    flex: 0 0 auto;
+    width: var(--pro-control-height);
+    height: var(--pro-control-height);
+    padding: 0;
+    color: var(--pro-blue);
+    background: #fff;
+    border: 1px solid var(--pro-blue);
+}
+.menu-toggle svg { width: 22px; height: 22px; }
+.menu-toggle .icon-close, .menu-toggle[aria-expanded="true"] .icon-menu { display: none; }
+.menu-toggle[aria-expanded="true"] .icon-close { display: block; }
+
+/* Les contrôles compacts et les styles secondaires restent reconnaissables. */
+.bouton-son {
+    top: calc(var(--pro-header-height) + 18px);
+    min-height: 40px;
+    padding: 8px 14px;
+    border-radius: 24px;
+    font-size: 12px;
+}
+#action.cta:not([hidden]), #copy .donate {
+    display: inline-flex;
+    min-height: var(--pro-control-height);
+    padding: 10px 20px;
+    border-radius: var(--pro-radius);
+    font-size: var(--pro-control-font);
+    line-height: 1.3;
+}
+#action.link, #action.outline, #action.circle {
+    width: auto;
+    height: auto;
+    min-height: var(--pro-control-height);
+    background: transparent;
+    border: 1px solid #fff;
+    color: #fff;
+}
+#copy .donate { border: 1px solid transparent; }
+.choices a, .choices button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: var(--pro-control-height);
+    line-height: 1.3;
+}
+.chips button, .chips a {
+    min-height: var(--pro-control-height);
+    min-width: 88px;
+    font-size: var(--pro-control-font);
+    padding: 10px 18px;
+}
+#chapterNav button { min-height: 0; max-width: none; }
+#scene aside > button { width: 44px; height: 44px; padding: 0; border-color: #fff; }
+
+/* Boutique : actions cohérentes et alignement des cartes. */
+.chapter button, .chapter:nth-of-type(4) button,
+.chapter:nth-of-type(5) button, .chapter:nth-of-type(6) button {
+    min-height: var(--pro-control-height);
+    padding: 10px 20px;
+    border: 1px solid transparent;
+    border-radius: var(--pro-radius);
+    background: var(--pro-red);
+    color: #fff;
+}
+#logbook button { min-height: var(--pro-control-height); padding: 8px 13px; }
+.scene-product span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--pro-control-height);
+    max-width: 100%;
+    padding: 8px 12px;
+    font-size: var(--pro-control-font);
+    line-height: 1.3;
+}
+.filters { align-items: stretch; }
+.filters button { min-height: var(--pro-control-height); padding: 10px 20px; }
+#products .product { display: flex; flex-direction: column; min-width: 0; }
+#products .info { flex: 1; display: flex; flex-direction: column; gap: 10px; }
+#products .info h3 { min-height: 2.6em; line-height: 1.3; overflow-wrap: anywhere; }
+#products .info button { margin-top: auto; width: 100%; }
+#products .info select {
+    width: 100%; min-height: var(--pro-control-height); padding: 8px 10px;
+    border: 1px solid var(--pro-blue); border-radius: var(--pro-radius);
+    font: 600 var(--pro-control-font)/1.3 var(--pro-font-interface);
+    color: var(--pro-blue); background: white;
+}
+#products .info:has(select) button { margin-top: 0; }
+#products .info select { margin-top: auto; }
+.cartrow { align-items: center; gap: 12px; }
+.cartrow [data-remove], #minus, #plus, #closeCart[aria-label] {
+    width: 44px; min-width: 44px; height: 44px; padding: 0;
+}
+#cart .cta { width: 100%; }
+
+/* Fiches produits : dimensions indépendantes de la quantité ou de la taille. */
+.options { flex-wrap: wrap; }
+.options [data-size] { min-width: 44px; height: 44px; padding: 0 12px; }
+#qty { min-width: 2ch; text-align: center; font-variant-numeric: tabular-nums; }
+.buy { min-height: 50px; }
+.cards > a { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border-radius: 8px; }
+.cards .info { flex: 1; align-content: start; }
+.cards .info h3 { min-height: 2.6em; line-height: 1.3; overflow-wrap: anywhere; }
+
+/* Une navigation mobile complète remplace les anciennes règles qui masquaient les liens. */
+@media (max-width: 1000px) {
+    :root { --pro-header-height: 64px; --pro-gutter: 16px; }
+    .site-header .logos { gap: 8px; }
+    .site-header .logos img { height: 36px; max-height: 36px; max-width: 78px; }
+    .site-header .menu-toggle { display: inline-flex; }
+    .site-header nav {
+        position: absolute;
+        top: 100%; left: 0; right: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+        padding: 12px var(--pro-gutter) 16px;
+        max-height: calc(100dvh - var(--pro-header-height));
+        overflow-y: auto;
+        background: #fff;
+        box-shadow: 0 8px 16px #003a5a24;
+    }
+    .site-header.menu-open nav { display: flex; }
+    .site-header nav > a:not(.cta) { display: flex; justify-content: flex-start; padding: 0 12px; }
+    .site-header nav > .cta, .site-header #cartOpen, .site-header #langue-pro { width: 100%; }
+    body:has(.site-header.menu-open:not(.header-cache)) .bouton-son { visibility: hidden; }
+}
+@media (max-width: 700px) {
+    #products { grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); }
+    .filters button { flex: 1 1 140px; }
+    .scene-product span { font-size: 12px; padding: 6px 8px; }
+    #copy[data-layout="center"].fin-parcours { top: max(12%, 76px); }
+    .cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); }
+}
+
+/* Les liens communs gardent la même position même sans bouton panier à l'accueil. */
+@media (min-width: 1001px) {
+    .site-header nav {
+        flex: 1;
+        justify-content: flex-start;
+        margin-left: clamp(0px, calc(25vw - 256px), 105px);
+    }
+    .site-header nav > .cta { margin-left: auto; }
+}
+#products { grid-auto-rows: 1fr; }
+
+/* Newsletter : même composant sur les trois pages, hors du parcours immersif. */
+.pro-newsletter {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(56px, 7vw, 104px) var(--pro-gutter) clamp(72px, 8vw, 112px);
+    background: linear-gradient(125deg, #00314e 0%, #004269 58%, #086582 100%);
+    color: #fff;
+    font-family: var(--pro-font-interface);
+    scroll-margin-top: var(--pro-header-height);
+}
+.pro-newsletter::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    width: 130%; height: 110%;
+    left: 28%; bottom: -82%;
+    border: 1px solid #c2ebfc38;
+    border-radius: 50%;
+    box-shadow: 0 0 0 26px #c2ebfc12, 0 0 0 62px #c2ebfc0e, 0 0 0 105px #c2ebfc0a;
+    transform: rotate(-9deg);
+}
+.pro-newsletter-inner {
+    max-width: 1220px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(28px, 6vw, 86px);
+}
+.pro-newsletter-kicker {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 11px; font-weight: 700; letter-spacing: 1.8px;
+    line-height: 1.6; color: #c2ebfc;
+}
+.pro-newsletter-kicker > span { width: 22px; height: 3px; flex: 0 0 22px; background: #e85a60; }
+.pro-newsletter h2 {
+    font: 400 clamp(38px, 5vw, 76px)/1.02 var(--pro-font-title);
+    letter-spacing: -.045em; margin: 18px 0;
+    text-wrap: balance; color: white;
+}
+.pro-newsletter h2 em { color: #c2ebfc; font-style: normal; }
+.pro-newsletter p { font: 400 16px/1.6 var(--pro-font-editorial); max-width: 48ch; margin: 0; color: #e6f4fa; }
+.pro-newsletter-form {
+    min-width: 0;
+    padding: clamp(20px, 3vw, 32px);
+    border: 1px solid #c2ebfc55;
+    border-radius: 8px;
+    background: #002e4b75;
+    box-shadow: 0 14px 40px #001c3026;
+}
+.pro-newsletter-form > label:first-child { display: block; font-size: 14px; font-weight: 600; margin-bottom: 10px; }
+.pro-newsletter-row { display: flex; gap: 10px; align-items: stretch; }
+.pro-newsletter-row input {
+    min-width: 0; flex: 1 1 0; width: 100%; min-height: var(--pro-control-height);
+    border: 1px solid #c2ebfc; border-radius: var(--pro-radius);
+    padding: 10px 12px; background: white; color: var(--pro-blue);
+    font: 400 16px/1.3 var(--pro-font-interface);
+}
+.pro-newsletter-row input::placeholder { color: #45677a; opacity: 1; }
+.pro-newsletter-submit { flex: 0 0 auto; white-space: nowrap; background: var(--pro-red); color: white; cursor: pointer; }
+.pro-newsletter-submit:hover { background: #8c151b; }
+.pro-newsletter-consent { display: flex; align-items: flex-start; gap: 10px; margin: 16px 0 12px; font-size: 13px; line-height: 1.5; cursor: pointer; }
+.pro-newsletter-consent input { flex: 0 0 auto; width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--pro-red); }
+.pro-newsletter input:focus-visible { outline: 2px solid #c2ebfc; outline-offset: 3px; }
+.pro-newsletter p.pro-newsletter-note { font-size: 12px; color: #c2ebfc; max-width: none; }
+.pro-newsletter p.pro-newsletter-status { font-size: 14px; font-weight: 600; max-width: none; }
+.pro-newsletter-status:not(:empty) { margin-top: 12px; padding: 10px 12px; border-left: 3px solid #c2ebfc; background: #00314e; }
+@media (max-width: 800px) {
+    .pro-newsletter-inner { grid-template-columns: 1fr; gap: 26px; max-width: 620px; }
+}
+@media (max-width: 480px) {
+    .pro-newsletter-row { flex-direction: column; }
+    .pro-newsletter-row input { flex: auto; }
+    .pro-newsletter-submit { width: 100%; }
+}
+.pro-newsletter-note a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+
+/* Hiérarchie typographique commune — charte graphique définitive, pages 17–18.
+   Les tailles responsives, les couleurs et les animations restent en place. */
+body { font-family: var(--pro-font-interface); }
+h1, h2, h3, h4, h5, h6,
+.chapter h1, .chapter h2, .chapter.bottom h2,
+.collection h2, .impact h1, .impact h2, .goal h2,
+.detail h1, .impactband h2, .related h2,
+.info h3, #products .info h3, .cards .info h3,
+.don-intro h1, .don-card h2, .don-impact h2,
+.don-impact-grid h3, .don-card #don-success h3,
+.pro-newsletter h2, footer strong, .mission strong {
+    font-family: var(--pro-font-title);
+    font-weight: 400;
+    letter-spacing: 0.01em;
+}
+#copy h1, .chapter h1, .chapter h2, .detail h1 { line-height: 0.98; }
+#products .info h3, .cards .info h3 { line-height: 1.15; }
+/* Archivo Narrow Regular pour les récits et descriptions, sans changer les contrôles. */
+#copy p, .chapter p, .mission p, .detail > p, .detail details p,
+.impactband p, .missions p, .don-lead, .don-small,
+.don-impact-grid p, .pro-newsletter-inner > div p:not(.pro-newsletter-note):not(.pro-newsletter-status),
+.pro-newsletter-inner > div > p, footer p {
+    font-family: var(--pro-font-editorial);
+    font-weight: 400;
+}
+/* L’interface et les informations fonctionnelles utilisent Archivo Narrow. */
+button, input, select, textarea, label, legend, summary,
+.site-header nav, .site-header nav a, .cta, .donate, .price,
+.pro-newsletter-form, .pro-newsletter p.pro-newsletter-note,
+.pro-newsletter p.pro-newsletter-status, .don-kicker, .don-muted,
+.don-secure, .don-monthly-note, #don-status, #don-receipt,
+#total, .scene-product span, footer .footlinks {
+    font-family: var(--pro-font-interface);
+}
+
+/* Nouveautés du catalogue : étiquettes et actions dans la charte PRO. */
+.product-new .visual { position: relative; }
+.new-badge { display: inline-block; padding: 5px 10px; background: var(--pro-red); color: #fff; font: 600 12px var(--pro-font-interface); border-radius: 4px; }
+.product-new .new-badge { position: absolute; z-index: 1; top: 10px; left: 10px; }
+.product-new .info .new-product-link { display: flex; align-items: center; justify-content: center; margin-top: auto; min-height: var(--pro-control-height); padding: 10px 12px; background: var(--pro-blue); color: #fff; border-radius: var(--pro-radius); font: 600 14px var(--pro-font-interface); text-decoration: none; }
+.product-new .info .new-product-link:hover { background: var(--pro-red); }
+.new-product-link:focus-visible { outline: 2px solid var(--pro-red); outline-offset: 3px; }
+.detail-badge { display: table; margin-top: 12px; }
+.detail [hidden] { display: none !important; }
+.detail .buy:disabled { background: var(--pro-blue); color: #fff; opacity: .75; cursor: not-allowed; }
+
+/* Charte définitive : titres principaux et noms des produits, Archivo Black.
+   Intertitres, cartes, navigation et CTA, Archivo Narrow Bold. */
+body { font-family: var(--pro-font-interface); font-weight: 400; }
+#copy h1, .chapter h1, .chapter h2, .chapter.bottom h2, .collection h2,
+.detail h1, .goal h2, .don-intro h1, .pro-newsletter h2, #stats b {
+    font-family: var(--pro-font-title); font-weight: 400; letter-spacing: -.025em;
+    overflow-wrap: anywhere;
+}
+/* Les titres de cartes et intertitres suivent la charte ; les noms du catalogue sont des titres de produit. */
+h3, h4, h5, h6, .mission strong, .don-card h2, .don-impact h2,
+.don-impact-grid h3, .don-card #don-success h3, .impactband h2, .related h2, footer strong {
+    font-family: var(--pro-font-interface); font-weight: 700; letter-spacing: 0;
+}
+.info h3, #products .info h3, .cards .info h3 { font-family: var(--pro-font-title); font-weight: 400; letter-spacing: -.02em; overflow-wrap: anywhere; }
+button, .cta, .donate, .site-header nav a, .new-badge, .product-new .info .new-product-link,
+.don-frequency-options span, .don-secondary, .price, summary, label, legend {
+    font-family: var(--pro-font-interface); font-weight: 700;
+}
+/* Archivo Black est sensiblement plus large que Bebas Neue : adaptation à la zone de texte. */
+#copy[data-layout] { container-type: inline-size; }
+#copy[data-layout] h1 { font-size: clamp(24px, 10.2cqi, 100px); max-width: 100%; line-height: 1.02; margin: 14px 0 20px; }
+#copy[data-layout="center"] h1 { font-size: clamp(32px, 7.8cqi, 105px); }
+#copy[data-layout="number"] h1 { font-size: clamp(36px, 14cqi, 145px); }
+#copy[data-layout="center"].fin-parcours h1 { font-size: clamp(26px, 7.3cqi, 90px); }
+.chapter { container-type: inline-size; }
+.chapter h1, .chapter h2, .chapter.bottom h2 { font-size: clamp(23px, 9.5cqi, 76px); line-height: 1.04; }
+.chapter.goal h2 { font-size: clamp(29px, 12cqi, 88px) !important; }
+.detail h1 { font-size: clamp(29px, 3.8vw, 58px); line-height: 1.08; }
+.don-intro { container-type: inline-size; }
+.don-intro h1 { font-size: clamp(28px, 10cqi, 76px); line-height: 1.04; }
+@media (max-width: 700px) {
+    #copy[data-layout] h1, #copy[data-layout="center"] h1 { font-size: clamp(25px, 9.6cqi, 48px); }
+    #copy[data-layout="number"] h1 { font-size: clamp(36px, 14cqi, 72px); }
+    #copy[data-layout="center"].fin-parcours h1 { font-size: clamp(24px, 9cqi, 48px); }
+    .chapter h1, .chapter h2, .chapter.bottom h2 { font-size: clamp(24px, 9cqi, 44px); }
+    .chapter.goal h2 { font-size: clamp(30px, 11cqi, 53px) !important; }
+    .detail h1 { font-size: clamp(28px, 7vw, 45px); }
+    .don-intro h1 { font-size: clamp(30px, 10cqi, 68px); }
+}
