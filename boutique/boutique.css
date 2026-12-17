@@ -1,0 +1,541 @@
+/* Police, couleurs et mise en page */
+
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: var(--pro-font-interface);
+    background: #004269;
+    color: white;
+}
+
+/* Header et navigation */
+
+header {
+    position: absolute;
+    z-index: 5;
+    top: 0;
+    width: 100%;
+    background: white;
+    color: #004269;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 4%;
+    gap: 15px;
+}
+
+header img {
+    max-height: 46px;
+    max-width: 90px;
+}
+
+header nav,header .logos {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,.cta {
+    font: inherit;
+    cursor: pointer;
+    border: 0;
+    border-radius: 4px;
+    padding: 12px 20px;
+    background: #b01a21;
+    color: white;
+    font-weight: 600;
+}
+
+header a {
+    font-size: 13px;
+}
+
+/* Longueur du parcours */
+
+#journey {
+    height: 760vh;
+    position: relative;
+}
+
+/* Décor fixe pendant le scroll */
+
+.stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(#8db9bd 0%,#e7e5cd 48%,#397b86 49%,#123e50 100%);
+}
+
+canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* Position du stand */
+
+#stand {
+    position: absolute;
+    width: min(64vw,850px);
+    left: 50%;
+    top: 48%;
+    transform: translate(-50%,-50%);
+    filter: drop-shadow(0 18px 12px #003a5a44);
+    will-change: transform;
+}
+
+/* Textes du parcours */
+
+.chapter {
+    position: absolute;
+    left: 6%;
+    top: 22%;
+    width: 40%;
+    color: #004269;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(25px);
+    transition: opacity .15s;
+}
+
+.chapter.active {
+    pointer-events: auto;
+}
+
+.chapter h1,.chapter h2 {
+    font-size: clamp(38px,6vw,92px);
+    line-height: .91;
+    letter-spacing: -.055em;
+    margin: 15px 0;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.chapter p {
+    font-size: clamp(15px,1.5vw,22px);
+    max-width: 420px;
+}
+
+.chapter small {
+    letter-spacing: .18em;
+    font-weight: 800;
+}
+
+.chapter.right {
+    left: auto;
+    right: 5%;
+    width: 35%;
+}
+
+.chapter.bottom {
+    top: auto;
+    bottom: 7%;
+    color: white;
+    width: 44%;
+}
+
+.chapter.bottom h2 {
+    font-size: clamp(30px,4vw,60px);
+}
+
+.progress {
+    position: absolute;
+    bottom: 4%;
+    right: 4%;
+    color: white;
+    font-size: 13px;
+    letter-spacing: .1em;
+}
+
+/* Cartes des produits */
+
+.product {
+    background: #f3fbff;
+    color: #004269;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.visual {
+    height: 150px;
+    display: grid;
+    place-items: center;
+    background: #c2ebfc;
+}
+
+.visual svg {
+    width: 85px;
+    height: 85px;
+}
+
+.visual small {
+    font-size: 9px;
+}
+
+.info {
+    padding: 16px;
+    display: grid;
+    gap: 10px;
+}
+
+.info h3 {
+    margin: 0;
+}
+
+.info button {
+    width: 100%;
+}
+
+.collection {
+    padding: 70px 6%;
+    background: #004269;
+}
+
+.collection h2 {
+    font-size: clamp(36px,6vw,80px);
+    margin: 0 0 20px;
+    line-height: 1;
+}
+
+/* Filtres du catalogue */
+
+.filters {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 25px 0;
+}
+
+.filters button {
+    background: transparent;
+    border: 1px solid #c2ebfc;
+}
+
+.filters .active {
+    background: #b01a21;
+    border-color: #b01a21;
+}
+
+#products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+    gap: 20px;
+}
+
+/* Fenêtre du panier */
+
+dialog {
+    border: 0;
+    border-radius: 10px;
+    color: #004269;
+    width: min(90vw,450px);
+    padding: 30px;
+}
+
+dialog::backdrop {
+    background: #002c48aa;
+}
+
+.cartrow {
+    display: flex;
+    justify-content: space-between;
+    margin: 12px 0;
+}
+
+footer {
+    padding: 45px 6%;
+    background: white;
+    color: #004269;
+}
+
+footer img {
+    max-width: 100px;
+}
+
+footer a {
+    margin-right: 15px;
+}
+
+/* Adaptation sur mobile */
+
+@media(max-width:700px) {
+    header nav {
+        display: none;
+    }
+    header img {
+        max-width: 60px;
+    }
+    .chapter,.chapter.right,.chapter.bottom {
+        left: 6%;
+        right: auto;
+        top: 16%;
+        bottom: auto;
+        width: 88%;
+        color: #004269;
+    }
+    .chapter h2 {
+        font-size: 42px;
+    }
+    /* Position du stand */
+    #stand {
+        width: 90vw;
+        top: 65%;
+    }
+    .chapter p {
+        max-width: 85%;
+    }
+}
+
+.impact h2 {
+    font-size: clamp(30px,4vw,62px);
+}
+
+.mission {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    border-top: 1px solid #00426955;
+    padding: 10px 0;
+}
+
+.mission b {
+    color: #b01a21;
+    font-size: 24px;
+}
+
+.mission strong {
+    font-size: clamp(15px,1.5vw,22px);
+}
+
+.mission p {
+    font-size: clamp(13px,1.1vw,17px);
+    margin: 3px 0;
+}
+
+.goal h2 {
+    font-size: clamp(48px,7vw,100px)!important;
+}
+
+.goal button {
+    margin-top: 8px;
+}
+
+/* Adaptation sur mobile */
+
+@media(max-width:700px) {
+    .impact {
+        background: #e9f8fbe8;
+        padding: 14px;
+        border-radius: 6px;
+    }
+    .impact h2 {
+        font-size: 32px;
+    }
+    .mission {
+        padding: 5px 0;
+    }
+    .goal h2 {
+        font-size: 48px!important;
+    }
+}
+
+/* Produits présentés pendant le parcours */
+
+.scene-product {
+    position: absolute;
+    z-index: 2;
+    top: 51%;
+    left: 68%;
+    width: clamp(150px,22vw,320px);
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%,-50%);
+    color: #004269;
+    text-align: center;
+    will-change: transform,opacity;
+}
+
+.scene-product.active {
+    pointer-events: auto;
+}
+
+.scene-product svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    filter: drop-shadow(0 15px 12px #003a5a44);
+}
+
+.scene-product span {
+    display: inline-block;
+    background: #fff;
+    padding: 9px 16px;
+    border-radius: 4px;
+    font-weight: 800;
+    box-shadow: 0 4px 15px #003a5a22;
+}
+
+.scene-product:hover span {
+    background: #b01a21;
+    color: white;
+}
+
+/* Textes du parcours */
+
+.chapter {
+    z-index: 3;
+}
+
+.progress {
+    z-index: 4;
+}
+
+/* Adaptation sur mobile */
+
+@media(max-width:700px) {
+    .scene-product {
+        top: 68%;
+        width: 135px;
+    }
+    .scene-product span {
+        font-size: 11px;
+        padding: 5px 8px;
+    }
+}
+
+#events {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+#events g {
+    opacity: 0;
+}
+
+#logbook {
+    position: absolute;
+    left: 5%;
+    bottom: 4%;
+    z-index: 4;
+    color: #e7e5cd;
+    display: grid;
+    gap: 5px;
+    max-width: 38%;
+    font-size: 14px;
+}
+
+#logbook span {
+    font-size: 10px;
+    letter-spacing: .18em;
+}
+
+#logbook button {
+    justify-self: start;
+    background: #173f50;
+    border: 1px solid #e7e5cd;
+    padding: 8px 13px;
+    font-size: 12px;
+}
+
+#logbook button:disabled {
+    opacity: .55;
+    cursor: default;
+}
+
+.goal {
+    left: 5%;
+    bottom: 20%!important;
+}
+
+.chapter:nth-of-type(4) button {
+    background: transparent;
+    color: #004269;
+    border-bottom: 2px solid #004269;
+    border-radius: 0;
+    padding: 8px 0;
+}
+
+.chapter:nth-of-type(5) button {
+    border-radius: 40px;
+}
+
+.chapter:nth-of-type(6) button {
+    background: #173f50;
+}
+
+/* Décor fixe pendant le scroll */
+
+.stage {
+    transition: background .8s;
+}
+
+/* Adaptation sur mobile */
+
+@media(max-width:700px) {
+    #logbook {
+        max-width: 65%;
+        font-size: 11px;
+        bottom: 2%;
+    }
+    .goal {
+        bottom: auto!important;
+    }
+    #logbook button {
+        padding: 5px 8px;
+    }
+}
+
+/* Bouton pour activer ou couper l’ambiance sonore. */
+
+.bouton-son {
+    position: fixed;
+    right: 18px;
+    top: 105px;
+    z-index: 1000;
+    border: 1px solid #ffffff99;
+    background: #12233fe6;
+    color: white;
+    border-radius: 24px;
+    padding: 9px 14px;
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+/* Sélecteur de langue dans le header. */
+#langue-pro {
+    background: white;
+    color: #004269;
+    border: 1px solid #004269;
+    border-radius: 5px;
+    padding: 5px;
+    font: inherit;
+    cursor: pointer;
+}
+
+/* Photographies e-commerce : format homogène, sans étirement. */
+.product .visual { height: auto; aspect-ratio: 4 / 3; background: #fff; overflow: hidden; }
+.product .visual img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.scene-product .scene-photo { display: block; width: 100%; max-height: 31vh; aspect-ratio: 4 / 3; object-fit: contain; border-radius: 0; background: transparent; box-shadow: none; filter: drop-shadow(0 12px 10px #003a5a55); margin: 0 auto 8px; }
+@media (max-width: 700px) { .scene-product .scene-photo { max-height: 17vh; margin-bottom: 5px; } }
+
+/* Garder des cartes de taille cohérente lorsque seuls les nouveaux produits sont affichés. */
+#products[data-category="nouveautes"] { grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+
+/* Résumés du catalogue : lisibles, alignés, sans modifier la galerie. */
+.product .info { align-content: start; }
+.product .info .product-summary { margin: 0; font: 400 16px/1.35 var(--pro-font-editorial); color: inherit; }

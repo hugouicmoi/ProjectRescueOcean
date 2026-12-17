@@ -1,0 +1,880 @@
+/* Import des polices */
+
+
+/* Réglages de base */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #021c2b;
+    color: white;
+    font-family: var(--pro-font-interface);
+}
+
+/* Hauteur de la zone de scroll */
+
+main {
+    height: 1200vh;
+}
+
+/* La scène reste à l’écran pendant le scroll */
+
+#scene {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: hidden;
+    background: #07516b;
+}
+
+/* Le canvas prend toute la place */
+
+canvas {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    inset: 0;
+}
+
+/* Position et disposition du header */
+
+header {
+    position: absolute;
+    z-index: 5;
+    top: 0;
+    width: 100%;
+    padding: 28px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+header b {
+    font-size: 23px;
+    line-height: .85;
+    letter-spacing: -1.5px;
+}
+
+nav {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+}
+
+a,button {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Style de base des boutons */
+
+button,.cta {
+    border: 1px solid white;
+    border-radius: 40px;
+    padding: 13px 22px;
+    background: transparent;
+    font: inherit;
+    cursor: pointer;
+}
+
+.cta {
+    display: inline-block;
+    background: #b01a21;
+    color: #fff;
+    border: 0;
+    font-weight: bold;
+}
+
+/* Position du bloc de texte */
+
+#copy {
+    position: absolute;
+    z-index: 3;
+    left: 8%;
+    top: 26%;
+    width: 84%;
+    pointer-events: none;
+}
+
+#copy a {
+    pointer-events: auto;
+}
+
+small {
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+h1 {
+    font-size: clamp(50px,9vw,145px);
+    line-height: .85;
+    letter-spacing: -.075em;
+    margin: 24px 0;
+    max-width: 1000px;
+}
+
+p {
+    max-width: 350px;
+    line-height: 1.6;
+    font-size: 17px;
+}
+
+/* Taille et position de la baleine */
+
+#whale {
+    position: absolute;
+    width: clamp(300px,55vw,900px);
+    left: 35%;
+    top: 40%;
+    filter: drop-shadow(0 25px 35px #00121e88);
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* Animation de la queue */
+
+#tail {
+    transform-origin: 105px 118px;
+    animation: swim 3s ease-in-out infinite;
+}
+
+@keyframes swim {
+    0%,100% {
+        transform: rotate(-8deg);
+    }
+    50% {
+        transform: rotate(12deg);
+    }
+}
+
+/* Indicateurs en bas de l’écran */
+
+aside {
+    position: absolute;
+    bottom: 5%;
+    left: 5%;
+    right: 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    z-index: 5;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+#bar {
+    width: 120px;
+    height: 2px;
+    background: #ffffff55;
+    margin-top: 12px;
+}
+
+#fill {
+    height: 2px;
+    background: #ff7379;
+}
+
+/* Disposition du footer */
+
+footer {
+    padding: 60px 8%;
+    background: #f4f7f8;
+    color: #092b35;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+/* Adaptation sur mobile */
+
+@media(max-width:650px) {
+    nav a:not(.cta) {
+        display: none;
+    }
+    header {
+        padding: 20px;
+    }
+    #copy {
+        top: 25%;
+    }
+    #whale {
+        left: 15%;
+        top: 55%;
+        width: 85%;
+    }
+    p {
+        font-size: 14px;
+    }
+}
+
+/* Désactive le mouvement de la queue si demandé */
+
+@media(prefers-reduced-motion:reduce) {
+    #tail {
+        animation: none;
+    }
+}
+
+/* Adaptation à la charte graphique */
+
+body {
+    font-family: var(--pro-font-interface);
+    background: #003A5A;
+}
+
+header {
+    background: #fff;
+    color: #004269;
+    padding: 18px 5%;
+    box-shadow: 0 2px 12px #003a5a18;
+}
+
+header b {
+    font-family: var(--pro-font-title);
+    font-size: 26px;
+    letter-spacing: .3px;
+    line-height: .8;
+}
+
+nav {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.cta,button {
+    border-radius: 8px;
+}
+
+.cta {
+    background: #B01A21;
+    color: #fff;
+    padding: 13px 22px;
+}
+
+.cta[hidden] {
+    display: none;
+}
+
+#copy {
+    top: 25%;
+    left: 7%;
+    width: 86%;
+}
+
+h1 {
+    font-family: var(--pro-font-title);
+    font-weight: 400;
+    font-size: clamp(72px,12vw,190px);
+    letter-spacing: -.015em;
+    line-height: .79;
+    margin: 20px 0 30px;
+    text-transform: uppercase;
+    text-shadow: 0 3px 30px #003a5a33;
+}
+
+p {
+    font-family: var(--pro-font-editorial);
+    font-size: 17px;
+    max-width: 390px;
+}
+
+small {
+    font-weight: 600;
+    letter-spacing: 3px;
+    display: inline-block;
+    border-left: 4px solid #B01A21;
+    padding-left: 12px;
+}
+
+#fill {
+    background: #B01A21;
+}
+
+#whale {
+    z-index: 4;
+    width: clamp(300px,61vw,1000px);
+}
+
+aside {
+    font-weight: 500;
+}
+
+footer {
+    background: white;
+    color: #004269;
+    border-top: 8px solid #C2EBFC;
+}
+
+footer strong {
+    font-family: var(--pro-font-title);
+    font-size: 32px;
+}
+
+/* Texture légère sur la scène */
+
+#scene:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: .13;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' d='M0 0h180v180H0z'/%3E%3C/svg%3E");
+    mix-blend-mode: soft-light;
+}
+
+@media(max-width:650px) {
+    h1 {
+        font-size: clamp(60px,15vw,100px);
+    }
+    #copy {
+        top: 25%;
+    }
+    #whale {
+        width: 85%;
+        top: 58%;
+    }
+    p {
+        font-size: 14px;
+    }
+    header b {
+        font-size: 22px;
+    }
+}
+
+/* Calques du décor */
+
+#water,#foam,#shade {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+#water {
+    display: none;
+}
+
+#foam {
+    display: none;
+}
+
+#shade {
+    background: linear-gradient(90deg,#001b30b0,transparent 85%);
+    z-index: 1;
+}
+
+/* Disposition des logos */
+
+.logos {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logos img {
+    height: 39px;
+    width: auto;
+    object-fit: contain;
+}
+
+header {
+    padding: 12px 4%;
+    min-height: 65px;
+}
+
+nav {
+    font-size: 12px;
+    gap: 22px;
+}
+
+.cta {
+    border-radius: 3px;
+}
+
+#copy {
+    z-index: 4;
+    top: 24%;
+    left: 7%;
+    width: 86%;
+}
+
+h1 {
+    font-family: var(--pro-font-title);
+    font-weight: 400;
+    font-size: clamp(48px,8.5vw,142px);
+    letter-spacing: -.045em;
+    line-height: .88;
+    max-width: 90%;
+    text-wrap: balance;
+}
+
+p {
+    font-family: var(--pro-font-editorial);
+    font-size: clamp(15px,1.5vw,22px);
+    max-width: 410px;
+}
+
+small {
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+#whale {
+    z-index: 3;
+    opacity: .94;
+    filter: drop-shadow(0 25px 35px #00121e88);
+}
+
+aside {
+    z-index: 6;
+}
+
+#depth {
+    font-weight: 700;
+}
+
+#action {
+    margin-top: 10px;
+}
+
+footer {
+    border: 0;
+    position: relative;
+    padding: 70px 7% 45px;
+}
+
+/* Forme du haut du footer */
+
+footer:before {
+    content: '';
+    position: absolute;
+    top: -35px;
+    left: 0;
+    width: 100%;
+    height: 40px;
+    background: white;
+    clip-path: polygon(0 50%,15% 65%,30% 45%,50% 20%,70% 30%,85% 65%,100% 45%,100% 100%,0 100%);
+}
+
+@media(max-width:650px) {
+    .logos img {
+        height: 28px;
+    }
+    .logos {
+        gap: 6px;
+    }
+    h1 {
+        font-size: clamp(43px,11vw,72px);
+    }
+    #copy {
+        top: 23%;
+    }
+    #whale {
+        top: 55%;
+    }
+    nav {
+        gap: 0;
+    }
+    aside {
+        font-size: 9px;
+    }
+}
+
+#shade {
+    background: linear-gradient(90deg,#001b3066,transparent 85%);
+}
+
+#whale {
+    filter: drop-shadow(0 15px 25px #00121e55);
+    transition: filter .2s;
+}
+
+#scene:after {
+    opacity: .07;
+}
+
+/* Grille des chiffres d’impact */
+
+#stats {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 16px;
+    max-width: 850px;
+    margin: 20px 0;
+}
+
+#stats[hidden] {
+    display: none;
+}
+
+#stats div {
+    border-top: 2px solid #C2EBFC;
+    padding-top: 8px;
+    font-size: 13px;
+}
+
+#stats b {
+    display: block;
+    font-size: clamp(25px,4vw,60px);
+    color: #C2EBFC;
+    line-height: 1.1;
+}
+
+.impact h1 {
+    font-size: clamp(40px,6vw,95px);
+}
+
+.impact p {
+    margin: 8px 0;
+}
+
+#copy {
+    top: 19%;
+}
+
+footer .footlinks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+footer p {
+    font-size: 14px;
+    max-width: 600px;
+}
+
+@media(max-width:650px) {
+    #stats {
+        grid-template-columns: repeat(2,1fr);
+        gap: 8px;
+    }
+    #stats div {
+        font-size: 11px;
+    }
+    .impact h1 {
+        font-size: 38px;
+    }
+    #copy {
+        top: 20%;
+    }
+}
+
+/* Allonge le scroll pour laisser du temps entre les chapitres */
+
+main {
+    height: 2200vh;
+}
+
+#copy {
+    transition: opacity .08s;
+    pointer-events: none;
+}
+
+#copy a,#copy button,#copy details {
+    pointer-events: auto;
+}
+
+#extras {
+    max-width: 680px;
+    margin-top: 22px;
+}
+
+#extras[hidden] {
+    display: none;
+}
+
+#extras a {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Variantes de placement des textes */
+
+#copy[data-layout="right"] {
+    left: 49%;
+    width: 45%;
+    top: 23%;
+}
+
+#copy[data-layout="right"] h1 {
+    font-size: clamp(45px,6.5vw,110px);
+}
+
+#copy[data-layout="center"] {
+    left: 10%;
+    width: 80%;
+    top: 23%;
+    text-align: center;
+}
+
+#copy[data-layout="center"] h1,#copy[data-layout="center"] p {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#copy[data-layout="center"] #extras {
+    margin-inline: auto;
+}
+
+#copy[data-layout="number"] h1 {
+    font-size: clamp(65px,12vw,180px);
+    color: #C2EBFC;
+}
+
+#copy[data-layout="number"] p {
+    max-width: 550px;
+}
+
+#copy[data-layout="compact"] h1 {
+    font-size: clamp(42px,6vw,95px);
+}
+
+/* Variantes de boutons selon les chapitres */
+
+#action.link {
+    background: none;
+    border: 0;
+    border-bottom: 1px solid white;
+    padding: 8px 0;
+    border-radius: 0;
+}
+
+#action.outline {
+    background: transparent;
+    border: 1px solid white;
+    border-radius: 30px;
+}
+
+#action.circle {
+    border-radius: 50%;
+    width: 124px;
+    height: 124px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 12px;
+}
+
+#action[hidden] {
+    display: none!important;
+}
+
+/* Liste des actions possibles */
+
+.choices {
+    display: grid;
+    gap: 8px;
+    max-width: 500px;
+}
+
+.choices a,.choices button {
+    width: 100%;
+    justify-content: space-between;
+    border: 0;
+    border-bottom: 1px solid #ffffff66;
+    padding: 13px 0;
+    border-radius: 0;
+    background: none;
+    text-align: left;
+    font-weight: 700;
+    font-size: clamp(16px,2vw,26px);
+}
+
+.choices a:hover,.choices button:hover {
+    color: #C2EBFC;
+}
+
+.note {
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #C2EBFC;
+}
+
+/* Boutons de sélection */
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.chips button,.chips a {
+    border: 1px solid #ffffff88;
+    border-radius: 40px;
+    padding: 10px 18px;
+    background: #003a5a66;
+}
+
+.chips button[aria-pressed=true] {
+    background: white;
+    color: #004269;
+}
+
+.answer {
+    font-size: 16px;
+    line-height: 1.5;
+    max-width: 420px;
+}
+
+.meter {
+    height: 5px;
+    background: #ffffff44;
+    margin: 14px 0;
+    max-width: 400px;
+}
+
+.meter span {
+    display: block;
+    width: 70%;
+    height: 100%;
+    background: #C2EBFC;
+}
+
+/* Bouton de don */
+
+.donate {
+    display: inline-block;
+    background: #B01A21;
+    padding: 13px 22px;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+/* Points de navigation */
+
+#chapterNav {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+}
+
+#chapterNav button {
+    padding: 0;
+    width: 8px;
+    height: 8px;
+    border: 0;
+    background: #ffffff55;
+    border-radius: 50%;
+}
+
+#chapterNav button.active {
+    background: #fff;
+    transform: scale(1.5);
+}
+
+@media(max-width:650px) {
+    #copy[data-layout] {
+        left: 7%;
+        width: 86%;
+        top: 19%;
+        text-align: left;
+    }
+    #copy[data-layout] h1 {
+        font-size: clamp(38px,10vw,65px);
+    }
+    #copy[data-layout="number"] h1 {
+        font-size: 18vw;
+    }
+    #extras {
+        margin-top: 8px;
+    }
+    .choices a,.choices button {
+        padding: 8px 0;
+    }
+    #action.circle {
+        width: 90px;
+        height: 90px;
+        font-size: 12px;
+    }
+    #chapterNav {
+        display: none;
+    }
+}
+
+/* Centre les montants du don */
+
+.donation-chips {
+    justify-content: center;
+    width: 100%;
+}
+
+/* Cache le header pendant la descente et le fait revenir à la remontée. */
+
+#scene header {
+    transition: transform .65s ease,opacity .45s ease;
+}
+
+#scene header.header-cache {
+    transform: translateY(-110%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+@media(prefers-reduced-motion:reduce) {
+    #scene header {
+        transition: none;
+    }
+}
+
+/* Remonte le contenu du dernier chapitre et masque le texte de plongee. */
+
+#copy[data-layout="center"].fin-parcours {
+    top: 12%;
+    text-align: center;
+}
+
+#copy.fin-parcours h1 {
+    font-size: clamp(38px,min(9vw,13vh),130px);
+}
+
+#copy.fin-parcours #extras {
+    margin-top: 12px;
+}
+
+#scene.fin-parcours aside > div:nth-child(2) {
+    visibility: hidden;
+}
+
+@media(max-width:650px) {
+    #copy[data-layout="center"].fin-parcours {
+        top: 12%;
+    }
+    #copy.fin-parcours h1 {
+        font-size: clamp(32px,9vw,60px);
+    }
+}
+
+/* Bouton pour activer ou couper l’ambiance sonore. */
+
+.bouton-son {
+    position: fixed;
+    right: 18px;
+    top: 105px;
+    z-index: 1000;
+    border: 1px solid #ffffff99;
+    background: #12233fe6;
+    color: white;
+    border-radius: 24px;
+    padding: 9px 14px;
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+/* Sélecteur de langue dans le header. */
+#langue-pro {
+    background: white;
+    color: #004269;
+    border: 1px solid #004269;
+    border-radius: 5px;
+    padding: 5px;
+    font: inherit;
+    cursor: pointer;
+}
